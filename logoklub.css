@@ -1,0 +1,52 @@
+/* Page pleine hauteur, fond neutre pour l'app */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, sans-serif;
+  background: #f4f4f4;
+}
+
+/* Overlay de chargement plein écran */
+#loader {
+  position: fixed;
+  inset: 0; /* équivaut à top:0; right:0; bottom:0; left:0; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;        /* fond de l'écran de chargement */
+  z-index: 9999;           /* au-dessus de tout */
+  animation-direction: alternate-reverse;
+  animation-duration: 750ms;
+}
+
+/* Logo Klub animé */
+.logo {
+  width: 160px;            /* adapte à ton logo */
+  height: auto;
+  animation: bounceZoom 5s infinite ease-in-out;
+  
+}
+
+
+
+
+/* Animation du logo (rebond + léger zoom) */
+@keyframes bounceZoom {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-15px) scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+/* Contenu de l'application (exemple) */
+#app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
