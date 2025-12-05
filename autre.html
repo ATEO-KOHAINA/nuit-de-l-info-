@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Test loader</title>
+  <link rel="stylesheet" href="autre.css">
+</head>
+<body>
+
+  <!-- Loader plein écran -->
+  <div id="loader">
+    <div class="bg-anim"></div>      <!-- fond dégradé animé -->
+    <div class="loader-center">
+      <img src="klub.png" alt="Logo du site" class="loader-logo">
+      <p class="loader-text">Chargement...</p>
+	 
+	  
+	  
+<div id="progress">
+  <div id="bar"></div>
+  
+  
+  
+  
+
+  <div class="loader">
+  <img src="ton-logo.png" class="loader-logo" alt="Logo">
+
+  <div id="progress">
+    <div id="bar"></div>
+  </div>
+</div>
+
+  
+  
+  
+  <script>
+  const bar = document.getElementById('bar');
+  let width = 0;
+
+  const id = setInterval(() => {
+    width += 6;               // vitesse : +1% par tick
+    if (width >= 100) {
+      width = 0;
+            // stop quand c’est fini
+    }
+    bar.style.width = width + '%';
+  }, 100);                    // toutes les 100 ms
+</script>
+
+</div>
+
+    </div>
+  </div>
+
+ <!--
+ <script>
+    const LOADER_DURATION = 3000; // 3 secondes
+    const TARGET_URL = "https://www.carte-klub.com/";
+
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        window.location.href = TARGET_URL;
+      }, LOADER_DURATION);
+    });
+  </script>
+  -->
+  
+</body>
+</html>

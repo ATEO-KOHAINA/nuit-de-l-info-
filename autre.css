@@ -1,0 +1,135 @@
+/* plein écran au-dessus de tout */
+#loader {
+  position: fixed;
+  inset: 0;               
+  overflow: hidden;
+  z-index: 9999;
+}
+
+
+
+/* ton logo animé */
+.loader-logo {
+  width: 500px;
+  height: auto;
+  animation: logoReveal 2s ease-in-out infinite;
+}
+
+/* exemple d’animation pour le logo */
+@keyframes logoReveal {
+  0%   { opacity: 0; transform: scale(0.9); }
+  50%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.9; transform: scale(1.02); }
+}
+
+/* barre sous le logo */
+#progress {
+  width: 300px;
+  height: 10px;
+  background: black;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 20px auto 0;
+}
+
+#bar {
+  width: 0%;
+  height: 100%;
+  background: white;
+  animation: loading 2s linear infinite;
+}
+
+/* barre qui boucle */
+@keyframes loading {
+  0%   { width: 0%; }
+  50%  { width: 100%; }
+  100% { width: 0%; }
+}
+
+
+
+/* calque de fond animé */
+.bg-anim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(-60deg, #FFC7D8, #FF679D ,#DE0068 ,#D51062);
+  background-size: 400% 400%;
+  animation: gradientMove 3s ease infinite;
+}
+
+/* centre le logo et le texte */
+.loader-center {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* logo avec apparition + léger zoom */
+.loader-logo {
+  width: 500px;
+  height: auto;
+  animation: logoReveal 2s ease-in-out infinite;
+}
+
+/* texte avec petit effet de « montée » */
+.loader-text {
+	color:white;
+	margin-top: 50px;
+	font-family: system-ui, sans-serif;
+	font-size: 1.5rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	
+}
+
+/* animation du dégradé sur tout l’écran */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* animation du logo (fade + zoom léger) */
+@keyframes logoReveal {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+/* animation du texte (léger déplacement vertical) */
+@keyframes textFloat {
+ 
+  40% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(10px);
+    opacity: 0.8;
+  }
+}
